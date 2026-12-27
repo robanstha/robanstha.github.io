@@ -1,0 +1,44 @@
+name: Reusable Docker Build
+
+on:
+  workflow_call:
+    inputs:
+      export-pages:
+        description: Export a GitHub Pages artifact from the Docker build
+        type: boolean
+        default: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build production image
+        uses: ./.github/actions/docker-compose-run
+        with:
+          command: build site
+
+      - name: Export static site from Docker
+        if: ${{ inputs.export-pages }}
+        uses: ./.github/actions/docker-compose-run
+        with:
+          command: build export
+
+      - name: Create Pages export directory
+        if: ${{ inputs.export-pages }}
+        shell: bash
+        run: mkdir -p dist/pages
+
+      - name: Copy Pages artifact out of Docker
+        if: ${{ inputs.export-pages }}
+        uses: ./.github/actions/docker-compose-run
+        with:
+          command: run --rm export
+
+      - name: Upload GitHub Pages artifact
+        if: ${{ inputs.export-pages }}
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/pages

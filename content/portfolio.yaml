@@ -1,0 +1,296 @@
+# Portfolio content template
+# Edit this file to update the site. Then run `make content` or `make dev`.
+# The Angular app reads the generated JSON at runtime from /content/portfolio.json.
+
+site:
+  title: Roban Shrestha
+  tagline: Senior Software Engineer
+  description: >-
+    Senior software engineer focused on internal platforms, production services,
+    and practical AI tooling for engineering teams.
+  url: https://robanstha.github.io
+  locale: en
+  theme:
+    default: dark
+    allowToggle: true
+  analytics:
+    provider: google
+    trackLocal: false
+
+profile:
+  name: Roban Shrestha
+  firstName: Roban
+  lastName: Shrestha
+  initials: RS
+  role: Senior Software Engineer
+  headline: Platform engineer for the systems other engineers depend on.
+  location: Greater Minneapolis-St. Paul Area
+  availability: Open to conversations on platform engineering, backend systems, and AI developer tooling
+  email: robanstha@gmail.com
+  phone: "(320) 266-8920"
+  showPhone: false
+  photo: ""
+  resumeUrl: ""
+  socials:
+    - label: LinkedIn
+      href: https://linkedin.com/in/roban-shrestha
+      icon: linkedin
+    - label: GitHub
+      href: https://github.com/robanstha
+      icon: github
+    - label: Email
+      href: mailto:robanstha@gmail.com
+      icon: email
+
+nav:
+  - id: about
+    label: About
+  - id: experience
+    label: Experience
+  - id: skills
+    label: Skills
+  - id: work
+    label: Work
+  - id: education
+    label: Education
+  - id: contact
+    label: Contact
+
+hero:
+  eyebrow: Minneapolis · Platform · AI tooling
+  primaryCta:
+    label: View experience
+    href: "#experience"
+  secondaryCta:
+    label: Get in touch
+    href: "#contact"
+  stats:
+    - value: "9+"
+      label: Years building production systems
+    - value: "~40"
+      label: Microservices owned and operated
+    - value: "1,000"
+      label: Resources provisioned each month
+    - value: "27"
+      label: Products unified in reporting
+
+about:
+  kicker: 01 — About
+  title: Reliable platforms, readable automation, and AI that stays inside the guardrails.
+  paragraphs:
+    - >-
+      I spend most of my time on the internal systems that keep a large
+      engineering organization moving: the services people use to build, test,
+      ship, and understand software. The work is less about a public product
+      and more about making day-to-day delivery trustworthy.
+    - >-
+      That foundation is backend and platform engineering. I write Python
+      services, keep data stores and queues healthy, and run those systems on
+      Kubernetes. When a process is still manual or a codebase has aged out,
+      I replace it with something teams can operate without heroics.
+    - >-
+      More recently I have focused on AI developer tooling. The useful version
+      of that work is controlled access: assistants should reach real systems
+      through typed, permissioned tools, with clear limits on what they can do.
+  principles:
+    - title: Runbooks should not be dreaded
+      body: Operational knowledge belongs in systems people can actually follow under pressure.
+    - title: Automation humans still understand
+      body: The best tooling is repeatable, inspectable, and honest about failure and rollback.
+    - title: Typed access for AI
+      body: Assistants become useful when they reach real systems through structured, permissioned tools.
+
+experience:
+  kicker: 02 — Experience
+  title: Roles, timelines, and the tools used along the way.
+  intro: A timeline of roles and the stack used in each one.
+  roles:
+    - company: Target
+      title: Senior Software Engineer
+      location: Greater Minneapolis-St. Paul Area
+      start: Oct 2026
+      end: Present
+      current: true
+      stack: []
+    - company: Cohesity
+      title: Software Engineer III
+      location: Roseville, MN
+      start: Dec 2024
+      end: Oct 2026
+      current: false
+      stack:
+        - Python
+        - FastMCP
+        - Kubernetes
+        - PostgreSQL
+        - MCP
+    - company: Veritas Technologies LLC
+      title: Senior Software Engineer
+      location: Roseville, MN
+      start: Apr 2022
+      end: Dec 2024
+      current: false
+      stack:
+        - Django
+        - Celery
+        - RabbitMQ
+        - Kubernetes
+        - Helm
+        - PostgreSQL
+        - Prometheus
+    - company: Veritas Technologies LLC
+      title: Software Engineer
+      location: Roseville, MN
+      start: Jul 2019
+      end: Apr 2022
+      current: false
+      stack:
+        - Python
+        - Django REST Framework
+        - Flask
+        - Redis
+        - RabbitMQ
+        - JWT
+    - company: Veritas Technologies LLC
+      title: Associate Software Engineer
+      location: Roseville, MN
+      start: Jun 2017
+      end: Jul 2019
+      current: false
+      stack:
+        - Python
+        - Perl
+        - Robot Framework
+        - Docker
+        - Kubernetes
+    - company: Maverick Software Consulting / Veritas Technologies LLC
+      title: Software Engineer Intern
+      location: St. Cloud, MN
+      start: Nov 2015
+      end: May 2017
+      current: false
+      stack:
+        - Python
+        - Ansible
+        - Linux
+    - company: St. Cloud State University
+      title: IT Consultant / Technician
+      location: St. Cloud, MN
+      start: Feb 2014
+      end: Nov 2015
+      current: false
+      stack: []
+
+skills:
+  kicker: 03 — Skills
+  title: The stack behind the platforms.
+  groups:
+    - name: Languages
+      items: [Python, TypeScript, JavaScript, SQL, Bash, Perl, PHP]
+    - name: Backend
+      items: [Django, Django REST Framework, Flask, FastAPI, Celery, RabbitMQ, Apache Kafka, MCP]
+    - name: Frontend
+      items: [Angular, React, HTML, CSS]
+    - name: Data
+      items: [PostgreSQL, Redis, MongoDB, CouchDB, Oracle, schema design, query optimization]
+    - name: Cloud & infrastructure
+      items: [Kubernetes, Helm, Docker, Azure, AWS, VMware, Tanzu, AKS]
+    - name: Delivery
+      items: [GitHub Actions, Jenkins, Ansible, Terraform, Git, Artifactory]
+    - name: Reliability
+      items: [Prometheus, Grafana, Alertmanager, Sentry, pgbadger]
+    - name: AI
+      items: [LLM integration, Model Context Protocol, MLOps, traditional machine learning]
+    - name: Leadership
+      items: [Technical design, mentoring, ADRs, production troubleshooting, cross-functional delivery]
+
+work:
+  kicker: 04 — Selected work
+  title: Public projects and reusable foundations.
+  intro: Container bases, study references, and experiments that sit alongside the day job.
+  projects:
+    - name: Angular container base
+      year: "2025"
+      summary: Production-minded Docker foundation for building and shipping Angular applications.
+      href: https://github.com/robanstha/base-angular-container
+      tags: [Angular, Docker, Nginx]
+    - name: Django container base
+      year: "2025"
+      summary: Ready-to-run container setup for Django and Django REST Framework services.
+      href: https://github.com/robanstha/base-django-container
+      tags: [Django, DRF, Docker]
+    - name: Python interview notes
+      year: "2026"
+      summary: Concise Python reference for coding interviews.
+      href: https://github.com/robanstha/pyinterview
+      tags: [Python, Interviews]
+    - name: Notebook container
+      year: "2026"
+      summary: Local Docker environment for running notebooks without host setup friction.
+      href: https://github.com/robanstha/notebook-container
+      tags: [Docker, Jupyter, Make]
+    - name: Containerized Pygwalker
+      year: "2025"
+      summary: Packaged visual data exploration app that runs as a containerized service.
+      href: https://github.com/robanstha/docker-pygwalker
+      tags: [Python, Docker, Data]
+
+education:
+  kicker: 05 — Education
+  title: Formal study, kept current.
+  schools:
+    - school: St. Cloud State University
+      credential: B.S. Computer Science
+      years: 2013 — 2017
+      detail: Dean's List · 2013, 2015, 2017
+      location: Saint Cloud, MN
+  certificates:
+    - name: Azure AI Fundamentals (AI-900)
+      issuer: Microsoft
+      date: Oct 2022
+    - name: Kubernetes Microservices
+      issuer: LinkedIn
+      date: Jul 2021
+    - name: Azure Fundamentals (AZ-900)
+      issuer: Microsoft
+      date: Mar 2020
+  languages:
+    - English
+    - Nepali
+    - Hindi
+    - Newari
+  volunteer:
+    - role: Vice President
+      org: Nepalese Student Association, St. Cloud State University
+      years: 2014 — 2015
+
+recommendations:
+  kicker: 06 — Notes from colleagues
+  title: What people say after the hard migrations.
+  items:
+    - quote: >-
+        Roban became one of the people I could consistently turn to for our most
+        data-intensive engineering problems, combining strong software engineering
+        skills with an ability to understand complex systems and turn their data
+        into something genuinely useful.
+      name: Rich Gergen
+      role: Engineering Productivity leadership, Veritas and Cohesity
+    - quote: >-
+        He is equally comfortable writing Ansible playbooks, debugging PostgreSQL
+        connection issues under load, and partnering with external teams to
+        validate their tooling against the new environment. Roban is reliable,
+        technically deep, and calm under pressure.
+      name: Hashem Alassaad
+      role: Horizon platform migration, Cohesity / Veritas
+
+contact:
+  kicker: 07 — Contact
+  title: Let’s talk platforms, reliability, or AI tooling.
+  body: >-
+    I am glad to connect with people working on backend systems at scale,
+    developer productivity, or safe AI access to enterprise tools.
+  ctaLabel: Write to Roban
+
+footer:
+  note: Content lives in content/portfolio.yaml so this site can be reused as a template.
+  copyright: Roban Shrestha
