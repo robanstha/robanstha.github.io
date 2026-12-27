@@ -37,8 +37,10 @@ export class AnalyticsService {
     this.started = true;
 
     window.dataLayer = window.dataLayer || [];
-    window.gtag = function gtag(...args: unknown[]): void {
-      window.dataLayer.push(args);
+    // gtag.js only treats a real Arguments object as a command. A rest-args
+    // array looks the same in the console, but Google silently ignores it.
+    window.gtag = function gtag(..._args: unknown[]): void {
+      window.dataLayer.push(arguments);
     };
     window.gtag('js', new Date());
     window.gtag('config', measurementId, { send_page_view: false });
