@@ -1,0 +1,18 @@
+name: Docker Compose Run
+description: Run a Docker Compose command for development, build, or export.
+
+inputs:
+  command:
+    description: Arguments passed to docker compose, for example "build site"
+    required: true
+  file:
+    description: Compose file to use
+    required: false
+    default: docker-compose.yml
+
+runs:
+  using: composite
+  steps:
+    - name: Run Docker Compose
+      shell: bash
+      run: docker compose -f "${{ inputs.file }}" ${{ inputs.command }}

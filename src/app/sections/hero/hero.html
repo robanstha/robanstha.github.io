@@ -1,0 +1,35 @@
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <p class="eyebrow hero-in" style="--d: 0ms">{{ hero().eyebrow }}</p>
+    <h1 class="hero-in" style="--d: 80ms">
+      {{ profile().firstName }}
+      <em>{{ profile().lastName }}</em>
+    </h1>
+    <p class="headline hero-in" style="--d: 160ms">{{ profile().headline }}</p>
+    <p class="meta hero-in" style="--d: 220ms">{{ profile().role }} · {{ profile().location }}</p>
+    <div class="cta-row hero-in" style="--d: 280ms">
+      <a class="btn primary" [href]="hero().primaryCta.href">{{ hero().primaryCta.label }}</a>
+      <a class="btn" [href]="hero().secondaryCta.href">{{ hero().secondaryCta.label }}</a>
+    </div>
+  </div>
+
+  <aside class="hero-card hero-in" style="--d: 180ms">
+    <p class="card-kicker">Currently</p>
+    <h2>{{ profile().role }}</h2>
+    <p>{{ profile().availability }}</p>
+    <div class="socials">
+      @for (social of profile().socials; track social.href) {
+        <a [href]="social.href" target="_blank" rel="noreferrer">{{ social.label }}</a>
+      }
+    </div>
+  </aside>
+
+  <dl class="stats">
+    @for (stat of hero().stats; track stat.label; let i = $index) {
+      <div class="hero-in" [style.--d]="360 + i * 70 + 'ms'">
+        <dt>{{ stat.value }}</dt>
+        <dd>{{ stat.label }}</dd>
+      </div>
+    }
+  </dl>
+</section>

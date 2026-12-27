@@ -1,0 +1,28 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    uses: ./.github/workflows/reusable-docker-build.yml
+    with:
+      export-pages: true
+
+  deploy:
+    needs: build
+    uses: ./.github/workflows/reusable-deploy-pages.yml
+    permissions:
+      pages: write
+      id-token: write

@@ -1,0 +1,27 @@
+<a class="skip-link" href="#about">Skip to content</a>
+<div class="scroll-progress" aria-hidden="true"></div>
+
+@if (portfolio.content(); as content) {
+  <app-site-header
+    [profile]="content.profile"
+    [nav]="content.nav"
+    [theme]="theme.theme()"
+    [allowToggle]="content.site.theme.allowToggle"
+    (themeToggle)="theme.toggle()"
+  />
+  <main>
+    <app-hero [profile]="content.profile" [hero]="content.hero" />
+    <app-about [about]="content.about" />
+    <app-experience [experience]="content.experience" />
+    <app-skills [skills]="content.skills" />
+    <app-work [work]="content.work" />
+    <app-education [education]="content.education" />
+    <app-recommendations [recommendations]="content.recommendations" />
+    <app-contact [contact]="content.contact" [profile]="content.profile" />
+  </main>
+  <app-site-footer [profile]="content.profile" [footer]="content.footer" />
+} @else if (portfolio.error(); as error) {
+  <p class="status">{{ error }}</p>
+} @else {
+  <p class="status">Loading portfolio…</p>
+}
