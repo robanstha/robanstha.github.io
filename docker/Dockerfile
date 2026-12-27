@@ -6,6 +6,8 @@ COPY package.json package-lock.json ./
 RUN npm ci
 
 COPY . .
+ARG GA_MEASUREMENT_ID=""
+ENV GA_MEASUREMENT_ID=${GA_MEASUREMENT_ID}
 RUN npm run build \
   && mkdir -p /out \
   && cp -R dist/portfolio/browser/. /out/ \

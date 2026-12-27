@@ -1,4 +1,5 @@
 import { Component, HostListener, OnInit, inject, signal } from '@angular/core';
+import { AnalyticsService } from './core/services/analytics.service';
 import { PortfolioService } from './core/services/portfolio.service';
 import { ThemeService } from './core/services/theme.service';
 import { SiteFooter } from './layout/site-footer/site-footer';
@@ -32,6 +33,7 @@ import { Work } from './sections/work/work';
 export class App implements OnInit {
   readonly portfolio = inject(PortfolioService);
   readonly theme = inject(ThemeService);
+  readonly analytics = inject(AnalyticsService);
   readonly progress = signal(0);
 
   async ngOnInit(): Promise<void> {
@@ -39,6 +41,7 @@ export class App implements OnInit {
     const content = this.portfolio.content();
     if (content) {
       this.theme.init(content.site.theme.default, content.site.theme.allowToggle);
+      this.analytics.init(content.site.analytics);
     }
     this.updateProgress();
   }

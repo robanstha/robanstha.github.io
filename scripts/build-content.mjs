@@ -16,6 +16,11 @@ if (!data || typeof data !== 'object') {
   throw new Error('content/portfolio.yaml did not parse into an object.');
 }
 
+const measurementId = (process.env.GA_MEASUREMENT_ID || '').trim();
+data.site ??= {};
+data.site.analytics ??= { provider: 'google', trackLocal: false };
+data.site.analytics.measurementId = measurementId;
+
 mkdirSync(publicDir, { recursive: true });
 writeFileSync(jsonTarget, `${JSON.stringify(data, null, 2)}\n`);
 copyFileSync(source, yamlTarget);

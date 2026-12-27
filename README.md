@@ -14,6 +14,23 @@ make content
 
 That command writes `public/content/portfolio.json`, which the Angular app loads at runtime. Treat the YAML file as the template: change values, rebuild, and the site updates.
 
+## Google Analytics
+
+1. Create a Google Analytics 4 property and copy the Measurement ID (`G-XXXXXXXX`).
+2. In the GitHub repository, open **Settings → Secrets and variables → Actions → Variables**.
+3. Add a repository variable named `GA_MEASUREMENT_ID` with that value.
+4. Push to `main` or run the Pages workflow.
+
+The Pages build reads `GA_MEASUREMENT_ID` from GitHub Actions and writes it into the generated site content. The ID stays out of git, so a fork does not inherit it. The live site still exposes the ID in the browser, which is normal for Google Analytics.
+
+For a local production check:
+
+```bash
+GA_MEASUREMENT_ID=G-XXXXXXXX make build
+```
+
+Local visits on `localhost` stay untracked unless `site.analytics.trackLocal` is `true` in `content/portfolio.yaml`. Section changes such as `#experience` are sent as page views.
+
 ## Make
 
 ```bash

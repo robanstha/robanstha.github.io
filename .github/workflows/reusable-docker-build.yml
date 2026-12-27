@@ -16,12 +16,16 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Build production image
+        env:
+          GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID }}
         uses: ./.github/actions/docker-compose-run
         with:
           command: build site
 
       - name: Export static site from Docker
         if: ${{ inputs.export-pages }}
+        env:
+          GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID }}
         uses: ./.github/actions/docker-compose-run
         with:
           command: build export

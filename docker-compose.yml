@@ -16,6 +16,8 @@ services:
       context: .
       dockerfile: docker/Dockerfile
       target: site
+      args:
+        GA_MEASUREMENT_ID: ${GA_MEASUREMENT_ID:-}
     ports:
       - "8080:80"
 
@@ -24,6 +26,8 @@ services:
       context: .
       dockerfile: docker/Dockerfile
       target: export
+      args:
+        GA_MEASUREMENT_ID: ${GA_MEASUREMENT_ID:-}
     volumes:
       - ./dist/pages:/pages
     command: ["sh", "-c", "rm -rf /pages/* /pages/.[!.]* 2>/dev/null; cp -R /out/. /pages/"]
